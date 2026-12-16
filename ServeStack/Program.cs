@@ -1,3 +1,5 @@
+using FoodOrderingSystem.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -34,6 +36,15 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+// Ensure database is created and seeded
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    // Replace this line in Program.cs:
+    // context.Database.Migrate();
 
+    // With this (for development only):
+    context.Database.EnsureCreated();
+}
 
 app.Run();
