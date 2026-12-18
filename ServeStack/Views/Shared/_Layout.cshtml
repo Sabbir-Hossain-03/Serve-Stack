@@ -1,50 +1,163 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ServeStack</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/ServeStack.styles.css" asp-append-version="true" />
-</head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ServeStack</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    <title>@ViewData["Title"] - Food Ordering System</title>
 
-    <footer class="border-top footer text-muted">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #1F2937;
+        }
+
+        .navbar {
+            background-color: #FFFFFF !important;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #FF5722 !important;
+        }
+
+        .navbar .nav-link {
+            color: #1F2937 !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+            .navbar .nav-link:hover {
+                color: #FF5722 !important;
+            }
+
+        .hero-section {
+            background: linear-gradient(135deg, #FF5722 0%, #F97316 100%);
+            color: #FFFFFF;
+            padding: 100px 0;
+        }
+
+            .hero-section .btn {
+                background-color: #FFFFFF;
+                color: #FF5722;
+                border: none;
+                font-weight: 600;
+            }
+
+                .hero-section .btn:hover {
+                    background-color: #F8F9FA;
+                    color: #F97316;
+                }
+
+        .food-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            color: #1F2937;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+            .food-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(31, 41, 55, 0.08);
+            }
+
+        .cart-badge {
+            position: relative;
+            top: -10px;
+            left: -5px;
+            background-color: #FF5722 !important;
+            color: #FFFFFF;
+        }
+
+        .footer {
+            background-color: #1F2937;
+            color: #FFFFFF;
+        }
+
+        .text-secondary {
+            color: #6B7280 !important;
+        }
+
+        .border {
+            border-color: #E5E7EB !important;
+        }
+
+        .btn-primary {
+            background-color: #FF5722;
+            border-color: #FF5722;
+            color: #FFFFFF;
+        }
+
+            .btn-primary:hover {
+                background-color: #E64A19;
+                border-color: #E64A19;
+                color: #FFFFFF;
+            }
+
+        .bg-success {
+            background-color: #16A34A !important;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            &copy; 2026 - ServeStack - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-shop"></i> Food Order
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Menu</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-cart3"></i> Cart
+                            <span class="badge cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Login</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2026 Food Ordering System. All rights reserved.</p>
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
