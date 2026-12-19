@@ -49,6 +49,18 @@ namespace ServeStack.Controllers
         {
             HttpContext.Session.SetString("Cart", JsonConvert.SerializeObject(cart));
         }
+
+        public IActionResult Cart()
+        {
+            // Retrieve items from session
+            var cart = GetCart();
+
+            // Calculate Grand Total using LINQ
+            ViewBag.Total = cart.Sum(c => c.Price * c.Quantity);
+
+            // Pass the list to the View
+            return View(cart);
+        }
     }
     public class CartItem
     {
