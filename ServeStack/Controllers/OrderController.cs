@@ -1,5 +1,6 @@
 ﻿using FoodOrderingSystem.Models;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 
 namespace ServeStack.Controllers
 {
@@ -10,9 +11,24 @@ namespace ServeStack.Controllers
         {
             _context = context;
         }
-        public IActionResult Index()
+        private List<CartItem> GetCart()
         {
-            return View();
+            var cartJson = HttpContext.Session.GetString("Cart");
+            return cartJson == null ? new List<CartItem>() :
+                JsonConvert.DeserializeObject<List<CartItem>>(cartJson);
         }
+
+        private void SaveCart(List<CartItem> cart)
+        {
+            HttpContext.Session.SetString("Cart", JsonConvert.SerializeObject(cart));
+        }
+    }
+    public class CartItem
+    {
+        public int FoodItemId { get; set; }
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+        public int Quantity { get; set; }
+        public string ImageUrl { get; set; }
     }
 }
