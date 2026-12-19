@@ -7,9 +7,36 @@ namespace ServeStack.Controllers
     public class OrderController : Controller
     {
         private readonly ApplicationDbContext _context;
+
         public OrderController(ApplicationDbContext context)
         {
             _context = context;
+        }
+
+        public IActionResult AddToCart(int foodItemId, int quantity = 1)
+        {
+            var cart = GetCart();
+            var existingItem = cart.FirstOrDefault(c => c.FoodItemId == foodItemId);
+
+            if (existingItem != null)
+            {
+                existingItem.Quantity += quantity;
+            }
+            else
+            {
+                var foodItem = _context.FoodItems.Find(foodItemId);
+                cart.Add(new CartItem
+                {
+                    FoodItemId = foodItemId,
+                    Name = foodItem.Name,
+                    Price = foodItem.Price,
+                    Quantity = quantity,
+                    ImageUrl = foodItem.ImageUrl
+                });
+            }
+
+            SaveCart(cart);
+            return RedirectToAction("#");
         }
         private List<CartItem> GetCart()
         {
