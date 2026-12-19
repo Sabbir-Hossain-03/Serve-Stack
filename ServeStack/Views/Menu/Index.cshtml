@@ -1,6 +1,10 @@
-﻿@model List<FoodItem>
+﻿@using System.Collections.Generic
+@using System.Linq
+@using FoodOrderingSystem.Models
+@model List<FoodItem>
 @{
     ViewData["Title"] = "Menu";
+    var categories = ViewBag.Categories as IEnumerable<dynamic> ?? Enumerable.Empty<dynamic>();
 }
 
 <style>
@@ -73,7 +77,7 @@
                 All Items
             </a>
 
-            @foreach (var cat in ViewBag.Categories)
+            @foreach (var cat in categories)
             {
                 <a href="/Menu?categoryId=@cat.Id"
                    class="btn btn-outline-primary rounded-pill px-4 me-2 mb-2">
@@ -101,7 +105,7 @@
                     <div class="card-body d-flex flex-column">
 
                         <span class="badge bg-success align-self-start rounded-pill px-3 py-2">
-                            @item.Category.Name
+                            @(item.Category?.Name ?? "Uncategorized")
                         </span>
 
                         <h5 class="card-title fw-bold mt-3">
@@ -115,17 +119,15 @@
                         <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
 
                             <span class="h5 mb-0 fw-bold text-primary">
-                                $@item.Price
+                                $@item.Price.ToString("F2")
                             </span>
 
-                            <a href="#" class="btn btn-primary rounded-pill px-3">
-                            <form action="/Order/AddToCart" method="get" class="d-inline">
+                            <form asp-controller="Order" asp-action="AddToCart" method="get" class="d-inline">
                                 <input type="hidden" name="foodItemId" value="@item.Id" />
-                                <button type="submit" class="btn btn-primary btn-sm">
+                                <button type="submit" class="btn btn-primary rounded-pill px-3 btn-sm">
                                     <i class="bi bi-cart-plus"></i> Add
                                 </button>
                             </form>
-                            </a>
 
                         </div>
 

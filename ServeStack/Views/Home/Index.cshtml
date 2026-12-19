@@ -1,4 +1,6 @@
-﻿@model List<FoodItem>
+﻿@using System.Collections.Generic
+@using FoodOrderingSystem.Models
+@model List<FoodItem>
 @{
     ViewData["Title"] = "Home";
 }
@@ -63,11 +65,10 @@
                         <div class="d-flex justify-content-between align-items-center mt-auto pt-3">
 
                             <span class="h5 mb-0 fw-bold text-primary">
-                                $@item.Price
+                                $@item.Price.ToString("F2")
                             </span>
-                            
-                            <!-- Quick Add to Cart Link with Query String -->
-                            <a href="/Order/AddToCart?foodItemId=@item.Id" class="btn btn-primary">
+
+                            <a asp-controller="Order" asp-action="AddToCart" asp-route-foodItemId="@item.Id" class="btn btn-primary">
                                 <i class="bi bi-cart-plus"></i> Add to Cart
                             </a>
 
